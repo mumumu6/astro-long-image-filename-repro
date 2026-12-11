@@ -1,0 +1,9 @@
+---
+import { Image } from "astro:assets";
+
+const src = process.env.REPRO_IMAGE_URL;
+if (!src) {
+  throw new Error("Set REPRO_IMAGE_URL by running pnpm run control or pnpm run repro.");
+}
+---
+<Image {src} width={16} height={16} format="webp" alt="Test image" />
